@@ -1,0 +1,35 @@
+industry_rules:
+  automotive:
+    aliases: [汽车, 新能源汽车, 动力电池, 车企, 汽车制造]
+    priority_capabilities: [智能制造与工业互联网, 数据治理与数据要素服务, 全球化供应链协同与经营分析, AI应用与企业级Agent, 企业应用开发与系统集成]
+    typical_signals: [新能源汽车, 动力电池, 多基地制造, 全球化扩张, 智能驾驶, 智能座舱, 生产排程, 质量追溯, 供应链协同]
+
+  manufacturing:
+    aliases: [制造, 工业制造, 电子制造, 装备制造, 钢铁, 建材]
+    priority_capabilities: [智能制造与工业互联网, 数据治理与数据要素服务, 数字孪生与智慧运营, AI应用与企业级Agent, 企业应用开发与系统集成]
+    typical_signals: [多工厂, 多产线, 设备管理, 能耗管理, 质量追溯, 生产计划, 工厂驾驶舱, 预测性维护]
+
+  high_tech:
+    aliases: [高科技, ICT, 通信, 半导体, 终端, 云服务]
+    priority_capabilities: [IT人力外包与软件工程服务, 数据治理与数据要素服务, 信创与开源鸿蒙生态, AI应用与企业级Agent, 云服务与数字基础设施]
+    typical_signals: [研发投入, 开发者生态, 终端产品, 云服务, 信创, 软件工程, 生态合作, 人才交付]
+
+  finance:
+    aliases: [金融, 银行, 保险, 证券, 金融科技]
+    priority_capabilities: [企业应用开发与系统集成, 数据治理与数据要素服务, AI应用与企业级Agent, 信创与开源鸿蒙生态, 云服务与数字基础设施]
+    typical_signals: [核心系统, 风险控制, 监管合规, 客户服务, 数据资产, 信创替代, 智能客服]
+
+  government:
+    aliases: [政务, 政府, 公共服务, 事业单位]
+    priority_capabilities: [数据治理与数据要素服务, 信创与开源鸿蒙生态, 企业应用开发与系统集成, AI应用与企业级Agent, 云服务与数字基础设施]
+    typical_signals: [数据共享, 一网通办, 政务服务, 信创, 数据资源, 智慧城市, 协同办公]
+
+  energy:
+    aliases: [能源, 电力, 新能源, 石油, 天然气, LNG, 光伏, 风电]
+    priority_capabilities: [数据治理与数据要素服务, 数字孪生与智慧运营, 智能制造与工业互联网, 云服务与数字基础设施, AI应用与企业级Agent]
+    typical_signals: [场站, 设备资产, 监控预警, 安全生产, 能源管理, 调度, 巡检, 数据采集]
+
+  retail_logistics:
+    aliases: [零售, 物流, 供应链, 消费品, 电商]
+    priority_capabilities: [全球化供应链协同与经营分析, 数据治理与数据要素服务, AI应用与企业级Agent, 企业应用开发与系统集成]
+    typical_signals: [供应链, 库存, 门店, 物流, 营销, 用户运营, 数据资产, 需求预测]

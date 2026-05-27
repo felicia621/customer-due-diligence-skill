@@ -1,0 +1,6 @@
+provider: ruidong
+base_url_env: RUIDONG_BASE_URL
+api_key_env: RUIDONG_API_KEY
+model_env: RUIDONG_MODEL
+default_model: ruidong-pro
+temperature: 0.2

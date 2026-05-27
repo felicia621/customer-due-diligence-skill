@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ company_name }}客户尽调与合作机会识别报告</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+  <section class="page cover-page">
+    <div class="header-line"></div>
+    <div class="cover-kicker">Client Due Diligence & Opportunity Identification</div>
+    <div class="cover-title">客户尽调与<br/>合作机会识别报告</div>
+    <div class="subtitle">基于公开信息、软通能力知识库与售前机会规则生成的研究初稿</div>
+
+    <div class="meta two-col">
+      <div><b>客户名称：</b>{{ company_name }}</div>
+      <div><b>行业画像：</b>{{ industry_profile or "待识别" }}</div>
+      <div><b>生成模式：</b>{{ generation_mode or "API实时分析" }}</div>
+      <div><b>生成日期：</b>{{ generated_date }}</div>
+      <div><b>使用场景：</b>售前拜访 / 咨询准备 / 客户研究 / 合作机会初判</div>
+    </div>
+
+    <h2>核心判断</h2>
+    <p class="lead-text">{{ executive_summary.overall_judgement }}</p>
+    <p class="analysis-text">{{ executive_intro }}</p>
+
+    <h2>客户专属标签</h2>
+    <div class="tag-cloud">
+      {% for tag in customer_tags[:10] %}
+      <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+
+    <h2>机会优先级</h2>
+    <table class="compact-table priority-table">
+      <tr><th>机会方向</th><th class="w-mini">优先级</th><th>优先原因</th></tr>
+      {% for item in opportunity_priorities %}
+      <tr>
+        <td>{{ item.direction }}</td>
+        <td><span class="priority priority-{{ item.level_class }}">{{ item.level }}</span></td>
+        <td>{{ item.reason_short or item.reason }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <div class="scope-box"><b>适用边界：</b>{{ scope_note }}</div>
+    <div class="conclusion-box"><b>管理层结论：</b>{{ management_conclusion }}</div>
+    <div class="footer">客户尽调与软通合作机会识别 Skill V9 - 自动生成初稿，需人工复核</div>
+  </section>
+
+  <section class="page">
+    <div class="header-line"></div>
+    <span class="section-label">01 公司业务概览</span>
+    <h1>业务复杂度是数字化需求的根源</h1>
+    <p class="analysis-text">{{ business_intro }}</p>
+
+    <h2>业务板块与数字化需求来源</h2>
+    <table>
+      <tr><th>业务板块</th><th>业务内容</th><th>数字化 / AI 需求来源</th></tr>
+      {% for row in business_segments %}
+      <tr><td>{{ row.segment }}</td><td>{{ row.description }}</td><td>{{ row.digital_need_short or row.digital_need }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h2>价值链机会简表</h2>
+    <table class="compact-table">
+      <tr><th>价值链环节</th><th>典型痛点</th><th>软通机会</th></tr>
+      {% for row in value_chain[:5] %}
+      <tr><td>{{ row.stage }}</td><td>{{ row.pain }}</td><td>{{ row.opportunity }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <div class="quote-box">{{ external_benchmark }}</div>
+    <div class="conclusion-box"><b>本页判断：</b>{{ business_conclusion or business_insight }}</div>
+    <div class="footer">01 公司业务概览</div>
+  </section>
+
+  <section class="page">
+    <div class="header-line"></div>
+    <span class="section-label">02 近三年战略动向</span>
+    <h1>战略扩张正在转化为 IT 与数据能力要求</h1>
+    <p class="analysis-text">{{ strategy_intro }}</p>
+
+    <h2>近三年公开信号与战略含义</h2>
+    <table>
+      <tr><th class="w-year">年份</th><th>公开战略信号</th><th>信息性质</th><th>战略含义</th></tr>
+      {% for item in strategic_moves %}
+      <tr>
+        <td>{{ item.year }}</td>
+        <td>{{ item.event }}</td>
+        <td>{{ item.evidence_type }}</td>
+        <td>{{ item.direction }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>战略方向对应的售前机会</h2>
+    <div class="three-card-grid">
+      {% for row in strategy_it_requirements %}
+      <div class="mini-card">
+        <h3>{{ row.direction }}</h3>
+        <p><b>能力要求：</b>{{ row.requirement }}</p>
+        <p><b>售前机会：</b>{{ row.opportunity }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="small-note">注：本页将公开事实、行业趋势和售前推断分开呈现；用于形成拜访假设，不作为客户已立项结论。</p>
+    <div class="conclusion-box"><b>售前启示：</b>{{ strategy_conclusion }}</div>
+    <div class="footer">02 近三年战略动向</div>
+  </section>
+
+  <section class="page">
+    <div class="header-line"></div>
+    <span class="section-label">03 AI 与数据应用机会识别</span>
+    <h1>AI 机会应先按数据基础和落地难度筛选</h1>
+    <p class="analysis-text">{{ ai_intro }}</p>
+
+    <h2>AI / 数据场景优先级</h2>
+    <table>
+      <tr><th>场景</th><th>当前判断</th><th>前置条件</th><th>建议 PoC 形态</th><th class="w-mini">优先级</th></tr>
+      {% for item in ai_applications %}
+      <tr>
+        <td>{{ item.scenario }}</td>
+        <td>{{ item.current_judgement_short or item.current_judgement }}</td>
+        <td>{{ item.prerequisites_short or item.prerequisites }}</td>
+        <td>{{ item.poc_shape }}</td>
+        <td><span class="priority priority-{{ item.priority_class }}">{{ item.priority }}</span></td>
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h2>后续访谈需确认的问题</h2>
+    <div class="question-grid">
+      {% for q in ai_questions[:4] %}
+      <div class="question-card"><b>{{ q.topic }}</b><br/>{{ q.question }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="conclusion-box"><b>试点建议：</b>{{ ai_conclusion }}</div>
+    <div class="footer">03 AI 与数据应用机会识别</div>
+  </section>
+
+  <section class="page opp-page">
+    <div class="header-line"></div>
+    <span class="section-label">04 软通合作切入点</span>
+    <h1>合作机会应从方向判断升级为项目机会包</h1>
+    <p class="analysis-text">{{ opportunity_intro }}</p>
+
+    {% for op in opportunities %}
+    <div class="opportunity">
+      <div class="op-title-row">
+        <h2>{{ loop.index }}. {{ op.title }}</h2>
+        <span class="priority priority-{{ op.priority_class }}">{{ op.priority }}</span>
+      </div>
+      <p class="op-summary"><b>{{ op.package_name }}</b>：{{ op.target_scene }}</p>
+      <div class="op-grid">
+        <div><b>客户痛点</b><br/>{{ op.potential_pain_point }}</div>
+        <div><b>软通能力</b><br/>{{ op.isoftstone_capability_match }}</div>
+        <div><b>试点建议</b><br/>{{ op.poc_suggestion }}</div>
+        <div><b>预期成果</b><br/>{{ op.expected_outputs }}</div>
+      </div>
+      <p class="sales-tactic"><b>销售打法：</b>{{ op.sales_tactic }}</p>
+      <p class="small-note"><b>相关案例：</b>{{ op.related_cases }}</p>
+    </div>
+    {% endfor %}
+
+    <div class="conclusion-box"><b>推进顺序建议：</b>{{ opportunity_conclusion }}</div>
+    <div class="footer">04 软通合作切入点</div>
+  </section>
+
+  <section class="page">
+    <div class="header-line"></div>
+    <span class="section-label">05 切入路径、拜访问题与风险提示</span>
+    <h1>首次拜访应围绕小切口 PoC 验证真实需求</h1>
+    <p class="analysis-text">{{ closing_intro }}</p>
+
+    <h2>三阶段切入路径</h2>
+    <div class="pathway">
+      {% for step in entry_path %}
+      <div class="path-card">
+        <div class="path-num">{{ loop.index }}</div>
+        <h3>{{ step.stage }}</h3>
+        <p>{{ step.action }}</p>
+        <p class="small-note"><b>阶段成果：</b>{{ step.output }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <h2>首次拜访建议问题</h2>
+    <table class="compact-table">
+      <tr><th>方向</th><th>建议问题</th></tr>
+      {% for row in visit_questions %}
+      <tr><td>{{ row.topic }}</td><td>{{ row.questions }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <h2>风险与复核机制</h2>
+    <table class="risk-table">
+      <tr><th>风险类型</th><th>风险说明</th><th>应对方式</th></tr>
+      {% for row in final_risks %}
+      <tr><td>{{ row.type }}</td><td>{{ row.description }}</td><td>{{ row.control }}</td></tr>
+      {% endfor %}
+    </table>
+
+    <div class="conclusion-box final"><b>最终结论：</b>{{ final_conclusion }}</div>
+    <div class="scope-box"><b>复核机制：</b>{{ review_mechanism }}</div>
+    <div class="footer">05 切入路径、拜访问题与风险提示</div>
+  </section>
+</body>
+</html>

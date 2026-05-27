@@ -1,0 +1,231 @@
+@page {
+  size: A4;
+  margin: 12mm 12mm 12mm 12mm;
+}
+
+:root {
+  --primary-red: #B5121B;
+  --dark-red: #7A0C12;
+  --text-main: #242424;
+  --text-gray: #555555;
+  --light-gray: #F4F5F7;
+  --mid-gray: #E7E9EE;
+  --border-gray: #D5D9E0;
+  --pale-red: #FFF2F3;
+  --pale-blue: #F3F7FA;
+  --pale-gold: #FFF8EA;
+}
+
+body {
+  font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--text-main);
+  font-size: 10.7pt;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.page {
+  break-after: page;
+  position: relative;
+  min-height: 267mm;
+}
+.page:last-child { break-after: auto; }
+
+.header-line {
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary-red), #E2E4E8 78%);
+  margin-bottom: 12px;
+}
+
+.cover-page::after {
+  content: "";
+  position: absolute;
+  right: 4mm;
+  top: 28mm;
+  width: 70mm;
+  height: 70mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(181,18,27,.10), rgba(181,18,27,0) 62%);
+  z-index: -1;
+}
+.cover-kicker { color: var(--text-gray); font-size: 9.8pt; letter-spacing: .5px; margin-top: 24px; }
+.cover-title {
+  font-size: 30pt;
+  font-weight: 800;
+  color: var(--primary-red);
+  margin-top: 10px;
+  line-height: 1.15;
+}
+.subtitle { font-size: 12pt; color: var(--text-gray); margin-top: 8px; }
+.lead-text { font-size: 11.3pt; line-height: 1.6; margin: 6px 0; font-weight: 500; }
+.analysis-text { font-size: 10.8pt; line-height: 1.68; margin: 7px 0 10px 0; text-align: justify; }
+
+.meta {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: var(--light-gray);
+  border-left: 5px solid var(--primary-red);
+}
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+
+h1 {
+  font-size: 17pt;
+  color: var(--primary-red);
+  margin: 0 0 8px 0;
+  border-bottom: 1px solid var(--border-gray);
+  padding-bottom: 6px;
+  line-height: 1.25;
+}
+h2 { font-size: 12.4pt; color: var(--dark-red); margin: 10px 0 6px 0; }
+h3 { font-size: 11.1pt; color: var(--dark-red); margin: 0 0 5px 0; }
+
+.section-label {
+  display: inline-block;
+  color: white;
+  background: var(--primary-red);
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 9.3pt;
+  margin-bottom: 7px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 6px;
+  font-size: 9.65pt;
+}
+th {
+  background: var(--primary-red);
+  color: white;
+  text-align: left;
+  padding: 6px 7px;
+  font-weight: 700;
+}
+td {
+  border: 1px solid var(--border-gray);
+  padding: 6px 7px;
+  vertical-align: top;
+}
+tr:nth-child(even) td { background: #FAFAFB; }
+.compact-table { font-size: 9.35pt; }
+.compact-table td, .compact-table th { padding: 5px 6px; }
+.w-mini { width: 20mm; }
+.w-year { width: 13mm; }
+.priority-table td { padding-top: 5px; padding-bottom: 5px; }
+
+.tag-cloud { margin: 5px 0 7px; }
+.tag {
+  display: inline-block;
+  border: 1px solid var(--primary-red);
+  color: var(--primary-red);
+  background: white;
+  border-radius: 13px;
+  padding: 2px 8px;
+  margin: 2px 3px 4px 0;
+  font-size: 9.3pt;
+}
+.priority {
+  display: inline-block;
+  color: white;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 9pt;
+  white-space: nowrap;
+}
+.priority-high { background: var(--primary-red); }
+.priority-mid { background: #8A6D3B; }
+.priority-low { background: #68717A; }
+
+.insight-box, .scope-box, .warning, .conclusion-box, .quote-box {
+  border-left: 4px solid var(--primary-red);
+  padding: 8px 11px;
+  margin-top: 9px;
+}
+.insight-box { background: var(--pale-blue); }
+.scope-box { background: var(--light-gray); }
+.warning { background: var(--pale-red); }
+.conclusion-box { background: var(--pale-red); }
+.conclusion-box.final { background: var(--pale-gold); border-left-color: #B47B18; }
+.quote-box { background: var(--light-gray); color: var(--text-gray); }
+.small-note { color: var(--text-gray); font-size: 8.9pt; margin: 5px 0 0; }
+
+.question-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin-top: 7px;
+}
+.question-card {
+  background: var(--light-gray);
+  border: 1px solid var(--border-gray);
+  border-radius: 8px;
+  padding: 7px 9px;
+  font-size: 9.25pt;
+}
+
+.three-card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; }
+.mini-card {
+  background: var(--light-gray);
+  border: 1px solid var(--border-gray);
+  border-radius: 9px;
+  padding: 8px;
+  font-size: 9.35pt;
+}
+.mini-card p { margin: 4px 0; }
+
+.opportunity {
+  border: 1px solid var(--border-gray);
+  border-left: 5px solid var(--primary-red);
+  padding: 7px 9px;
+  margin-bottom: 7px;
+  background: #fff;
+  page-break-inside: avoid;
+}
+.op-title-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.opportunity h2 { margin: 0 0 4px 0; font-size: 11.6pt; }
+.op-summary { margin: 3px 0 6px; }
+.op-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 7px; font-size: 9.2pt; }
+.op-grid div { background: #FAFAFB; border: 1px solid var(--border-gray); border-radius: 6px; padding: 5px 6px; }
+.sales-tactic { background: var(--pale-blue); padding: 5px 7px; border-radius: 6px; margin: 6px 0 3px; font-size: 9.25pt; }
+
+.pathway { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 7px; }
+.path-card {
+  background: var(--light-gray);
+  border: 1px solid var(--border-gray);
+  border-radius: 10px;
+  padding: 8px;
+  min-height: 33mm;
+}
+.path-num {
+  width: 20px; height: 20px; line-height: 20px;
+  text-align: center; border-radius: 50%;
+  background: var(--primary-red); color: white;
+  font-weight: 700; margin-bottom: 5px;
+}
+.path-card p { margin: 4px 0; }
+
+.footer {
+  position: absolute;
+  bottom: -5.5mm;
+  left: 0;
+  right: 0;
+  color: #8B8B8B;
+  font-size: 8.2pt;
+  border-top: 1px solid #ddd;
+  padding-top: 4px;
+}
+.risk-table { font-size: 9pt; margin-top: 6px; }
+.risk-table td, .risk-table th { padding: 4.6px 5px; }
+
+/* Page 5 is intentionally denser: three project opportunity packages in one A4 page. */
+.opp-page .analysis-text { font-size: 10pt; line-height: 1.5; margin-bottom: 6px; }
+.opp-page h1 { font-size: 16.2pt; margin-bottom: 6px; }
+.opp-page .opportunity { padding: 5px 7px; margin-bottom: 5px; }
+.opp-page .opportunity h2 { font-size: 10.7pt; margin-bottom: 2px; }
+.opp-page .op-summary { font-size: 9.2pt; margin: 2px 0 4px; }
+.opp-page .op-grid { grid-template-columns: 1fr 1fr; gap: 4px 5px; font-size: 8.55pt; }
+.opp-page .op-grid div { padding: 3.5px 5px; }
+.opp-page .sales-tactic { font-size: 8.6pt; padding: 3.5px 5px; margin: 4px 0 2px; }
+.opp-page .small-note { font-size: 8.15pt; margin-top: 2px; }
+.opp-page .conclusion-box { font-size: 9.2pt; padding: 6px 8px; margin-top: 6px; }

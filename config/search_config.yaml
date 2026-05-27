@@ -1,0 +1,9 @@
+provider_env: SEARCH_PROVIDER
+providers:
+  none:
+    description: 使用内置示例资料，适合演示和无搜索 API 环境。
+  google_cse:
+    cse_id_env: GOOGLE_CSE_ID
+    api_key_env: GOOGLE_API_KEY
+  serpapi:
+    api_key_env: SERPAPI_API_KEY
